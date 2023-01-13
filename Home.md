@@ -34,7 +34,7 @@ Several of the most common technical indicators are calculated. Since this is pr
 -  Bollinger Bands: Calculating this indicator involves determining the standard deviation of the last 14 close prices at every bar. There is no elegant method of accomplishing this so numpy.lib.stride_tricks.as_strided(np.ndarray) is used to create a 2D array with each index containing the previous 14 close prices. Using a for loop (fast with Numba) the standard deviation was first calculated with numpy.std() for every index. This resulted in execution times exceeding 15s. This was reduced by two-thirds by using a nested for loop and directly applying the standard deviation formula. This demonstrates how Numpy functions perform poorly when applied to short arrays.
 - Candlestick Patterns: The non-Numba implementation was faster. This is likely due the fact that every operation is vectorized; and that Numba and NumPy implementing NumPy functions differently in C. For cases like this, it is necessary to determine which is faster experimentally without in-depth knowledge of both packages. 
 
-| Indicator | Performance* (min) | Numba | 
+| Indicator | Performance* (s) | Numba | 
 | --- | --- | --- | 
 | __init for Indicator Calculator | 15.16 &#177; 0.17 | Partially |
 |9 EMA | 1.11 &#177; 0.03 | Yes|
@@ -67,7 +67,7 @@ The graph below shows a selection of 5-minute January, 2020 AAPL indicators. The
 
 The following table shows the execution time and file size when working with January, 2020 data for 6102 symbols.
 
-| Timeframe | Import (min) | Indicator Calculation (s) | Bars (M) | File Size (MB) |
+| Timeframe | Import (min) | Indicator Calculation (min) | Bars (M) | File Size (MB) |
 |---|---|---|---|---|
 |1 min | 3.38 | 5.80 | 19.4 | 1051.5 |
 |2 min | 2.41 | 1.65 | 11.8 | 699.8 |
