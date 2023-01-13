@@ -52,7 +52,7 @@ Several of the most common technical indicators are calculated. Since this is pr
 \* Average time spent running 10000 iterations (10 trials) for January, 2020, 1 minute AAPL bars. \
 \** Determines whether a given candle is a hammer, shooting star, or green/red marubozu. In terms multi-candle patterns; determines whether bullish/bearish engulfing, morning/evening star reversal, or tweezer top/bottom patterns end at this candle. The data for each pattern is saved in Boolean arrays.
 
-Taking the sum of these execution times and multiplying by 6/10 for 6000 symbols, it should take less than 26.5s to calculate each month’s indicators since most symbols have less bars than AAPL. Ideally, this should be reduced to 6.6s considering that my computer has 4 cores.
+Taking the sum of these execution times and multiplying by 6/10 for 6000 symbols, it should take less than 27.2s to calculate each month’s indicators since most symbols have less bars than AAPL. Ideally, this should be reduced to 6.6s considering that my computer has 4 cores.
 
 ## Saving to Disk
 
@@ -74,7 +74,7 @@ The following table shows the execution time and file size when working with Jan
 |3 min | 1.68 | 0.90 | 8.7 | 533.4 |
 |5 min | 1.28 | 0.58 | 5.7 | 367.5 |
 
-Calculating the 1 min indicators is 13x slower than the expected 26.5s. The previously measured execution time for calculating indicators does not time into account the overhead in Python multiprocessing, which is a major factor as every datapoint needs to be pickled and unpickled (a very time-consuming operation) to be shared between the parent and child processes. Additionally, for 1 min bars, my 8 GB of RAM can’t handle all of the data. 
+Calculating the 1 min indicators is 13x slower than the expected 27.2s. The previously measured execution time for calculating indicators does not time into account the overhead in Python multiprocessing, which is a major factor as every datapoint needs to be pickled and unpickled (a very time-consuming operation) to be shared between the parent and child processes. Additionally, for 1 min bars, my 8 GB of RAM can’t handle all of the data. 
 
 ## Future/Possible Improvements
 
