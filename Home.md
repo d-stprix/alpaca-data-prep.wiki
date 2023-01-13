@@ -67,12 +67,12 @@ The graph below shows a selection of 5-minute January, 2020 AAPL indicators. The
 
 The following table shows the execution time and file size when working with January, 2020 data for 6102 symbols.
 
-| Timeframe | Import (s) | Indicator Calculation (s) | Bars (M) | File Size (MB) |
+| Timeframe | Import (min) | Indicator Calculation (s) | Bars (M) | File Size (MB) |
 |---|---|---|---|---|
-|1 min | 203 | 348 | 19.4 | 1051.5 |
-|2 min | 145 | 99 | 11.8 | 699.8 |
-|3 min | 101 | 54 | 8.7 | 533.4 |
-|5 min | 77 | 35 | 5.7 | 367.5 |
+|1 min | 3.38 | 5.80 | 19.4 | 1051.5 |
+|2 min | 2.41 | 1.65 | 11.8 | 699.8 |
+|3 min | 1.68 | 0.90 | 8.7 | 533.4 |
+|5 min | 1.28 | 0.58 | 5.7 | 367.5 |
 
 Calculating the 1 min indicators is 13x slower than the expected 26.5s. The previously measured execution time for calculating indicators does not time into account the overhead in Python multiprocessing, which is a major factor as every datapoint needs to be pickled and unpickled (a very time-consuming operation) to be shared between the parent and child processes. Additionally, for 1 min bars, my 8 GB of RAM can’t handle all of the data. 
 
