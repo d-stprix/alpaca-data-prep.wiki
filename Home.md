@@ -49,7 +49,7 @@ Several of the most common technical indicators are calculated. Since this is pr
 |Consecutives*| 1.27 &#177; 0.008 | Yes|
 |Candlestick Patterns**| 7.98 &#177; 0.40 | No |
 
-\* Time taken to run 10 trials of 10000 iterations for January, 2020, 1 minute AAPL bars.
+\* Time taken to run 10 trials of 10000 iterations for January, 2020, 1 minute AAPL bars. \
 \** Determines whether a given candle is a hammer, shooting star, or green/red marubozu. In terms multi-candle patterns; determines whether bullish/bearish engulfing, morning/evening star reversal, or tweezer top/bottom patterns end at this candle. The data for each pattern is saved in Boolean arrays.
 
 Taking the sum of these execution times and multiplying by 6/10 for 6000 symbols, it should take less than 26.5s to calculate each month’s indicators since most symbols have less bars than AAPL. Ideally, this should be reduced to 6.6s considering that my computer has 4 cores.
