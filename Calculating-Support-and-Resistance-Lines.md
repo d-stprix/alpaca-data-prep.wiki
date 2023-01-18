@@ -27,7 +27,7 @@ fitted_low = savgol_filter(body_low[start:end], 15, 7)
 peaks_index, _ = find_peaks(fitted_high, prominence=((max_high - min_low) * 0.07))
 troughs_index, _ = find_peaks(-fitted_low, prominence=((max_high - min_low) * 0.07))
 ```
-5) For each peak/trough index, check the next and previous daily bars to see if any are particularly strong (long shaved top/bottom candles). If so based the SR value on that candle. Otherwise choose the one with the most extreme high/low values.
+5) For each peak/trough index, check the next and previous daily bars to see if any are particularly strong (long shaved top/bottom candles). If so base the SR value on that candle. Otherwise choose the one with the most extreme high/low values.
 
 6) The SR is chosen as the body_high for peaks and body_low for troughs (not the fitted values).
 
