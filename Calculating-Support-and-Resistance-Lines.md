@@ -33,6 +33,6 @@ troughs_index, _ = find_peaks(-fitted_low, prominence=((max_high - min_low) * 0.
 
 7) Remove SRs that are too close to each other (minimum distance defined as 10% of range of values during that 90-day period) favoring older values.
 
-Below is a plot showing the Savitzky-Golay curves, the peak/trough positions and the SR lines:
+Below is a plot showing the Savitzky-Golay curves, the peak/trough positions and the SR lines. All SR lines start at a peak/trough but take the value of the open/close price of the strongest nearby candle. One trough is missing an SR line since that line was too close to another line that started earlier. The price seems to have a respect for the SR lines - is this just my imagination?
 
 ![SRexample.JPG](https://github.com/d-stprix/alpaca-data-prep/blob/main/img/SRexample.JPG)
