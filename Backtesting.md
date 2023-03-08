@@ -99,8 +99,11 @@ Currently, two schemes are implemented:
     - Specify the direction of the trade: `'long'` or `'short'`.
     - Specify the stop, limit, and stoploss prices.
       -  `self.get_pullback(id, index, side)` provides the lowest low of the past five candles (highest high for short trades) and is useful for defining the stoploss price.
-    - Copy/paste the rest. `self.calc_targets(trader, limit, stoploss, side)` calculates the targets based on the 
- `self.check_values(limit, stop, stoploss, side)` returns True if invalid parameters are used, `self.large_stoploss(id, index, limit, stoploss)` return True if the stoploss is too far from the limit price, and `self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio, timestamp)` creates the Order object.
+    - Copy/paste the rest:
+      - `self.calc_targets(trader, limit, stoploss, side)` calculates the targets based on `target_risk` and `trailing_scheme`.
+      - `self.check_values(limit, stop, stoploss, side)` returns True if the stoploss is greater than either the stop or the limit. Trade should not be placed in that case.
+      - `self.large_stoploss(id, index, limit, stoploss)` returns True if the stoploss is to far from the limit price (the distance between the two being greater than 2 &times; ATR).
+      - `self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio, timestamp)` creates the Order object and adds it to the trader's list of orders.
 
 ```
     def macd_long_entry(self, trader, current_symbols, timestamp):
