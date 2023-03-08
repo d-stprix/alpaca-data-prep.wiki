@@ -1,6 +1,8 @@
 ## Overview
 
-The backtesting of day trading strategies is performed by **backtester.py**, which uses daily and intraday candlestick data that were imported using **dailyprocessor.py** and **dataprocessor.py**, respectively. The example strategies that I provide are simulated between January 2018 and December 2022. For each strategy, one trading account is created. While the program is running, a dynamic chart showing the balances of each trading account plotted against time is displayed. This plot also shows relevant performance metrics such as the number of trades executed, the percentage of winning trades, and the maximum drawdown percentage. 
+The backtesting of day trading strategies is performed by **backtester.py**, which uses daily and intraday candlestick data that were imported using **dailyprocessor.py** and **dataprocessor.py**, respectively. The example strategies that I provide are simulated between January 2018 and December 2022. For each strategy, one trading account with a starting balance of $100,000 is created. The buying power is set to 4x the account balance at the start of each day. The appropriate number of shares is calculated to risk (amount lost if price drops to the stoploss) 1% of the account each trade. Orders are not placed if there is insufficient buying power or if the account balance drops below $25,000.
+
+While the program is running, a dynamic chart showing the balances of each trading account plotted against time is displayed. This plot also shows relevant performance metrics such as the number of trades executed, the percentage of winning trades, and the maximum drawdown percentage. 
 
 <img align="right" src="https://github.com/d-stprix/alpaca-data-prep/blob/4196fd249f292e8616f174ebd23666c806c8f2c0/img/BacktesterFlowchart.png" width="525">
 
