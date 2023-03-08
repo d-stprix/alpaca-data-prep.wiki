@@ -27,6 +27,8 @@ The backtester comprises of five Python modules:
 
 ## Order Mechanics
 
+<img align="right" src="https://github.com/d-stprix/alpaca-data-prep/blob/a2069ea6c41895d7ceaa1797688e338fd7e09c8f/img/OrderFlowchart.png" width="525">
+
 Several types of entry orders are supported. The descriptions below are for long trades; the conditions are reversed for entering short positions.
 
 - **Market**: Enter position at open price of next bar.
@@ -36,4 +38,19 @@ Several types of entry orders are supported. The descriptions below are for long
 The target and stoploss prices are the points at which the positions are liquidated when the trader makes a specified profit or loss respectively. Each trade must include both target and stoploss prices. When defining multiple target prices for one trade, the ratio of shares liquidated at each point must be specified (adding up to 1). For the case of stoploss values, when the order is placed, one stoploss is set but this price can be modified while in the trade.  All target and stoploss prices are shown in the candlestick plots of the trades.
 
 To the right is a flowchart showing the lifecycle of an order. An order is created when an entry signal is found. At this point, the buying power is reduced by the future position size. If the conditions are met, the trade will execute, and the order is converted to a One-Cancels-the-Other (OCO) order; a compound order type that includes a limit order at the target prices and a stop order at the stoploss price. If either of these orders executes, the position is liquidated, and the order is deleted. An exception is when there are multiple targets. In this case, the order is deleted when the stoploss or the highest target price is attained. When an order is deleted (due to the entry order being canceled or the position being liquidated), the appropriate amount is added back to the buying power.
+
+## Broker Mechanics
+
+<img align="right" src="https://github.com/d-stprix/alpaca-data-prep/blob/a2069ea6c41895d7ceaa1797688e338fd7e09c8f/img/Candlestick_Direction.JPG" width="250">
+
+When each new bar arrives, the broker checks for entry and exit conditions being met and executes trades. Each bar of data provides four data points regarding price for every timestep, namely the open, close, low, and high prices. A candle is considered to be bullish when the close is higher than the open price, and bearish when the opposite is true. Bullish and bearish candles are colored green and red respectively (other sources may alternatively use white and black). Since the price is not known between the open and close times, it is assumed that the price moves as shown below and in the figure:
+
+- Bullish candle: open -> low -> high -> close
+- Bearish candle: open -> high -> low -> close
+
+The broker always checks the prices in this order. When a new position is established, the broker checks during the same candle whether the exit conditions have been met. This is done by guessing when the position was entered (i.e. open, low, or high) and seeing if any of the subsequent prices warrant closing out the position. 
+
+Due to the bid-ask spread, the prices at which the trade is executed are generally not in favor of the trader, where the difference in the expected and actual prices is known as slippage. The Broker class is designed to take slippage into account. However, I don’t currently have a good model for estimating slippage so set it to zero. This means that strategies will perform considerably better in this simulated environment than in reality. Additionally, constraints due to the liquidity of the security is not considered. Thus, it is possible to instantly enter a $5 million position on low-float stock in this backtest at any point in time; something that is unrealistic when trading real shares. This can be solved by lowering the risk (for example to 0.5% of the account size). This will lead to more trades being executed as the buying power remains unchanged. 
+
+
 
