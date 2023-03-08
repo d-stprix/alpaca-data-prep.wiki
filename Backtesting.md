@@ -27,7 +27,7 @@ The backtester comprises of five Python modules:
 
 ## Order Mechanics
 
-<img align="right" src="https://github.com/d-stprix/alpaca-data-prep/blob/a2069ea6c41895d7ceaa1797688e338fd7e09c8f/img/OrderFlowchart.png" width="525">
+<img align="right" src="https://github.com/d-stprix/alpaca-data-prep/blob/7b3981765b0bbee1be027acb6eec8563a1e54df0/img/OrderFlowchart2.png" width="525">
 
 Several types of entry orders are supported. The descriptions below are for long trades; the conditions are reversed for entering short positions.
 
@@ -74,9 +74,14 @@ if trader.strategy == 'MACD-Long':
     self.macd_long_entry(trader, current_symbols, timestamp)
 ```
 
-4. 
+4. Specify the `target_risk` variable in the `main()` function of **strategymanager.py**. This represents the default multiple of the risk earned when the price reaches the target. Should be assigned a value of 1 in most cases.
 
-5. Implement the `macd_long_entry()` function. First, each element is presented sequentially followed by the entire function.
+5. Set the `trailing_scheme` variable in the `main()` function of **strategymanager.py**. Based on this variable, the method in which the stoploss is trailed and the price and weighing of additional targets are defined.
+Currently, two schemes are implemented:
+    - `'two-target'`: Adds another target yielding double the profit of the original one if achieved. 25% and 75% of the shares are liquidated when the first and second targets are hit, respectively. Once the first target is achieved, the stoploss is moved to the entry price.
+    - `'level-trailing'`: In this scheme, only one target, which is 10 times the risk unit away from the limit, is used. Every time the price (candle high) reaches two risk units above the current stoploss, the stoploss is moved up by one risk unit. 
+
+6. Implement the `macd_long_entry()` function. First, each element is presented sequentially followed by the entire function.
 
     - `for id in current_symbols:` is for looping through all tradable symbols and `if not id in trader.active:` is for skipping symbols that already 
       have an associated order.
