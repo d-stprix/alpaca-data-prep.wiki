@@ -25,4 +25,15 @@ The backtester comprises of five Python modules:
 - **strategymanager.py**: Implements each trading strategy. Includes Strategy.
 - **tradeplotter.py**: Contains objects used to plot the dynamic chart showing account balances and the candlestick plots of trades. Since saving image in Matplotlib is very slow, multiprocessing is used to distribute the task across every core.
 
-## Broker Mechanics
+## Order Mechanics
+
+Several types of entry orders are supported. The descriptions below are for long trades; the conditions are reversed for entering short positions.
+
+- **Market**: Enter position at open price of next bar.
+- **Limit**: Enter position if price is below limit price.
+- **Stop-Limit**: Place limit order if price exceeds stop price.
+
+The target and stoploss prices are the points at which the positions are liquidated when the trader makes a specified profit or loss respectively. Each trade must include both target and stoploss prices. When defining multiple target prices for one trade, the ratio of shares liquidated at each point must be specified (adding up to 1). For the case of stoploss values, when the order is placed, one stoploss is set but this price can be modified while in the trade.  All target and stoploss prices are shown in the candlestick plots of the trades.
+
+To the right is a flowchart showing the lifecycle of an order. An order is created when an entry signal is found. At this point, the buying power is reduced by the future position size. If the conditions are met, the trade will execute, and the order is converted to a One-Cancels-the-Other (OCO) order; a compound order type that includes a limit order at the target prices and a stop order at the stoploss price. If either of these orders executes, the position is liquidated, and the order is deleted. An exception is when there are multiple targets. In this case, the order is deleted when the stoploss or the highest target price is attained. When an order is deleted (due to the entry order being canceled or the position being liquidated), the appropriate amount is added back to the buying power.
+
