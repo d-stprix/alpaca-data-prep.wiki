@@ -52,5 +52,77 @@ The broker always checks the prices in this order. When a new position is establ
 
 Due to the bid-ask spread, the prices at which the trade is executed are generally not in favor of the trader, where the difference in the expected and actual prices is known as slippage. The Broker class is designed to take slippage into account. However, I don’t currently have a good model for estimating slippage so set it to zero. This means that strategies will perform considerably better in this simulated environment than in reality. Additionally, constraints due to the liquidity of the security is not considered. Thus, it is possible to instantly enter a $5 million position on low-float stock in this backtest at any point in time; something that is unrealistic when trading real shares. This can be solved by lowering the risk (for example to 0.5% of the account size). This will lead to more trades being executed as the buying power remains unchanged. 
 
+## Implementing Strategies
 
+In this section, the process of implementing a strategy is illustrated though an example, namely the ‘MACD-Long’ strategy. In short, this strategy involves buying the security when the MACD line crosses above the signal line where both values are below zero and when the price is trending up. This can be done by following the steps below:
+
+1. Name the strategy. This name will show up in the _account history_ plot and the intraday candlestick plots of the trades. Set the strategies variable in **backtester.py** to include it.
+```
+strategies = ['MACD-Long']
+```
+
+2. In the `set_plot_info()` method of **strategymanager.py**, specify the indicators to include in the intraday candlestick plots. In this case, all strategy names that include 'MACD' are set to use the same indicators:
+```
+if 'MACD' in trader.strategy:
+    trader.to_plot.append('200 EMA')
+    trader.to_plot.append('MACD')
+```
+
+3. In the `check_entry()` method of **strategymanager.py**, add the function that runs when looking for entry signals. The parameters: trader, current_symbols, and timestamp should always be passed.
+```
+if trader.strategy == 'MACD-Long':
+    self.macd_long_entry(trader, current_symbols, timestamp)
+```
+
+4. 
+
+5. Implement the `macd_long_entry()` function. First, each element is presented sequentially followed by the entire function.
+
+    - `for id in current_symbols:` is for looping through all tradable symbols and `if not id in trader.active:` is for skipping symbols that already 
+      have an associated order.
+    - Define variables to be used.
+      - `index` = the index of the current candle in the arrays containing data for this symbol.
+    - Specify the entry signal. Several helper methods are can be used for determining if:
+      - the close price is above the 200 EMA: `self.above_200_ema(id, index)`
+      - the price is trending up: `self.is_trending_up(id, index)`
+      - the 200 EMA is flat: `self.ema_is_flat(id, index)`
+      - it is before 3:30pm: `self.before_330(timestamp)`
+      - two indicators have crossed over during this bar: `self.crossover(a, b, index)`, where `a` crossed above `b`.
+      - an indicator crossed above/below a numerical value: `self.indicator_cross_value(a, val, index, 'above')`, where indicator `a` crossed above `val`. 
+      - this is a bullish reversal candle (hammer) or represents the last bar of a reversal pattern (bullish engulfing, morning star, tweezer bottom): `self.bullish_reversal(id, index)`
+      - this is a bearish reversal candle (shooting star) or represents the last bar of a reversal pattern (bearish engulfing, evening star, tweezer top): `self.bearish_reversal(id, index)`
+    - Specify the direction of the trade: `'long'` or `'short'`.
+    - Specify the stop, limit, and stoploss prices.
+      -  `self.get_pullback(id, index, side)` provides the lowest low of the past five candles (highest high for short trades) and is useful for defining the stoploss price.
+    - Copy/paste the rest. `self.calc_targets(trader, limit, stoploss, side)` calculates the targets based on the 
+ `self.check_values(limit, stop, stoploss, side)` returns True if invalid parameters are used, `self.large_stoploss(id, index, limit, stoploss)` return True if the stoploss is too far from the limit price, and `self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio, timestamp)` creates the Order object.
+
+```
+    def macd_long_entry(self, trader, current_symbols, timestamp):
+        """Algorithm for the long MACD strategy."""
+        for id in current_symbols:
+            if not id in trader.active:  # No order currently exists for this symbol.
+                index = self.index_dict[id]['intraday']
+                symbol_data = self.month_data[id]
+                macd, signal = symbol_data.macd, symbol_data.signal
+                if 0 > macd[index] \
+                    and self.crossover(macd, signal, index) \
+                    and self.above_200_ema(id, index) \
+                    and self.is_trending_up(id, index) \
+                    and not self.ema_is_flat(id, index) \
+                    and self.before_330(timestamp):
+
+                    side = 'long'
+                    c = symbol_data.c
+                    limit = c[index] + 0.02
+                    stop = limit - 0.02
+                    stoploss = self.get_pullback(id, index, side)
+                    targets = self.calc_targets(trader, limit, stoploss, side)
+                    target_ratio = self.get_target_ratio(trader)
+                    if self.check_values(limit, stop, stoploss, side):
+                        continue
+                    if self.large_stoploss(id, index, limit, stoploss):  # Don't place order.
+                        continue
+                    self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio, timestamp)
+```
 
