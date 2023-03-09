@@ -136,9 +136,13 @@ Currently, two schemes are implemented:
 
 ### State Machines
 
-Some strategies involving checking if a sequence of events has occurred before placing an order. For example, the buy signal of the Bollinger-RSI strategy is the first candle to close above the center point of the Bollinger Bands after the RSI increases above 30. The finite state machine (FSM) representation is shown in the diagram. In this case, the cue to place an order is when the state = 3.
+Some strategies involving checking if a sequence of events has occurred before placing an order. For example, the buy signal of the Bollinger-RSI strategy is the first candle to close above the center point of the Bollinger Bands after the RSI increases above 30. The finite state machine (FSM) representation is shown in the diagram. In this case, the cue to place an order is when the state = 3. 
+
+<img align="right" src="https://github.com/d-stprix/alpaca-data-prep/blob/d72ae338fc48f9100b0f8a0498201c4b1d37cce0/img/BollingerStateMachine2.png" width="250">
 
 > **_Finite-State Machine:_**  "An abstract machine that can be in exactly one of a finite number of states at any given time. The FSM can change from one state to another in response to some inputs" - Wikipedia
+
+The state machine is updated at each timestamp for tradable symbols when the market is open. 
 
 The states are stored in `Trader.states`, a dictionary that maps each symbol to a number representing its state. This variable is defined in the `set_state_machine_info()` function of **strategymanager.py**. When implementing a strategy using an FSM, it is necessary to add it to  this function. 
 
@@ -151,5 +155,5 @@ The states are stored in `Trader.states`, a dictionary that maps each symbol to 
         trader.state_machine = False
 ```
 
-At the end of each day, the states are reset to their default values of zero if `Trader.state_machine` is True. 
+At the end of each day, if `Trader.state_machine` is True, each state is reset to zero; the default value.
 
