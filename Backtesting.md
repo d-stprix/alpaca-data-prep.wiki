@@ -142,7 +142,21 @@ Some strategies involving checking if a sequence of events has occurred before p
 
 > **_Finite-State Machine:_**  "An abstract machine that can be in exactly one of a finite number of states at any given time. The FSM can change from one state to another in response to some inputs" - Wikipedia
 
-The state machine is updated at each timestamp for tradable symbols when the market is open. 
+The state machine is updated at each timestamp for tradable symbols when the market is open. For this to happen, the user should define an FSM function for the strategy (i.e. `bollinger_rsi_long_sm()`) and place it before the entry condition is checked:
+
+```
+    def bollinger_rsi_long_entry(self, trader, current_symbols, timestamp):
+        """Algorithm for the long Bollinger-RSI strategy."""
+        for id in current_symbols:
+            index = self.index_dict[id]['intraday']
+            self.bollinger_rsi_long_sm(trader, id, index)
+            if not id in trader.active:  # No order currently exists for this symbol.
+                state = trader.states[id]
+                if state == 3 and self.before_330(timestamp):
+                    # Configure order.
+                    ...
+```
+
 
 The states are stored in `Trader.states`, a dictionary that maps each symbol to a number representing its state. This variable is defined in the `set_state_machine_info()` function of **strategymanager.py**. When implementing a strategy using an FSM, it is necessary to add it to  this function. 
 
