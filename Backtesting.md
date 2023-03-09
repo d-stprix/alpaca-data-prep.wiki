@@ -134,3 +134,22 @@ Currently, two schemes are implemented:
                     self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio, timestamp)
 ```
 
+### State Machines
+
+Some strategies involving checking if a sequence of events has occurred before placing an order. For example, the buy signal of the Bollinger-RSI strategy is the first candle to close above the center point of the Bollinger Bands after the RSI increases above 30. The finite state machine (FSM) representation is shown in the diagram. In this case, the cue to place an order is when the state = 3.
+
+> **_Finite-State Machine:_**  "An abstract machine that can be in exactly one of a finite number of states at any given time. The FSM can change from one state to another in response to some inputs" - Wikipedia
+
+The states are stored in `Trader.states`, a dictionary that maps each symbol to a number representing its state. This variable is defined in the `set_state_machine_info()` function of **strategymanager.py**. When implementing a strategy using an FSM, it is necessary to add it to  this function. 
+
+```
+    if 'Bollinger-RSI' in trader.strategy:
+        trader.state_machine = True
+        trader.states = state_dict
+
+    else:
+        trader.state_machine = False
+```
+
+At the end of each day, the states are reset to their default values of zero if `Trader.state_machine` is True. 
+
