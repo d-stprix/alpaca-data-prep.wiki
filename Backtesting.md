@@ -171,3 +171,298 @@ The states are stored in `Trader.states`, a dictionary that maps each symbol to 
 
 At the end of each day, if `Trader.state_machine` is True, each state is reset to zero; the default value.
 
+## Results
+
+The table below shows the results of each strategy simulated from January 2018 - December 2022. If the account balance drops to $25000, the trader is no longer allowed to make day trades - a strong indication that this strategy should not be used in its current form. More details regarding each strategy can be found in the Strategies page including plots showing showing the account balance as a function of time.
+
+<table>
+    <thead>
+        <tr>
+            <th>Strategy</th>
+            <th>Timeframe</th>
+            <th>Trailing Scheme</th>
+            <th>Trade Count</th>
+            <th>Win %</th>
+            <th>Max Drawdown %</th>
+            <th>R/Trade</th>
+            <th>Final Balance</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=4>MACD-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+            <td>2041</td>
+            <td>42</td>
+            <td>80</td>
+            <td>-0.07</td>
+            <td>$24000</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>MACD-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Ichimoku-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Ichimoku-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>MACD-Cloud-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>MACD-Cloud-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailincloudg</td>
+        </tr>
+        <tr>
+            <td rowspan=4>EMA-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>EMA-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Bollinger-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Bollinger-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>RSI-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>RSI-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Cloud-RSI-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Cloud-RSI-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Bollinger-RSI-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Bollinger-RSI-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Fan-Long</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=4>Fan-Short</td>
+            <td rowspan=2>1 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+        <tr>
+            <td rowspan=2>2 min</td>
+            <td>Two-Target</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+        </tr>
+    </tbody>
+</table>
