@@ -20,3 +20,96 @@ Each daytrading strategy consists of instructions on when to place an order to e
 - Ignore trades that require the distance from the limit and the stoploss to be greater than 2 &times; ATR.
 
 ## MACD Crossover
+
+**Indicators**
+- MACD: The 26-EMA subtracted from the 12-EMA.
+- Signal line: 9-EMA of the MACD.
+
+**Entry Signal**
+-  Long: The MACD crosses above the signal line. Both values are below zero.
+-  Short: The signal line crosses above the MACD. Both values are above zero.
+
+Source: tradingrush.net
+
+## Ichimoku Cloud
+
+**Indicators**
+-  Tenkan-sen (Conversion line): The average of the 9-period high and low.
+-  Kijun-sen (Base line): The average of the 26-period high and low.
+-  Cloud: The area between Senkou (Leading) Span A and Senkou (Leading) Span B. Green when Senkou Span A > Senkou Span B, red otherwise.
+  - Senkou Span A: The average of the Tenkan-sen and the Kijun-sen.
+  - Senkou Span B: The average of the 52-period high and low.
+-  The Chikou (Lagging) Span is not used.
+
+**Entry Signal** 
+-  Long: The Tenkan-sen crosses above the Kijun-sen and the candle body is above the cloud.
+-  Short: The Kijun-sen crosses above the Tenkan-sen and the candle body is below the cloud.
+
+Source: tradingrush.net
+
+## MACD-Cloud
+
+**Entry Signal**
+-  Long: The MACD crosses above the signal line when the Kijun-sen and the candle body are above the cloud. The cloud is green.
+-  Short: The signal line crosses above the MACD when the Kijun-sen and the candle body are below the cloud. The cloud is red.
+
+Source: tradingrush.net
+
+## EMA Crossover
+
+**Indicators**
+-  n-period EMA (exponential moving average): Calculated based on the previous EMA and the current close price multiplied by a weighing factor based on n.
+
+**Entry Signal**
+-  Long: The 9-EMA crosses above the 20-EMA.
+-  Short: The 20-EMA crosses above the 9-EMA.
+
+Source: tradingrush.et
+
+## Bollinger Bands
+
+**Indicators**
+-  Bollinger Bands: 2 lines that are two standard deviations above and below the close price. The standard deviation is based on the past 20 close prices.
+
+**Entry Signal**
+-  Long: The bar is a hammer candle or is the last candle of a bullish reversal pattern (bullish engulfing, morning star reversal, tweezer bottom). The candle low is below the lower Bollinger Band.
+-  Short: The bar is a shooting star candle or is the last candle of a bearish reversal pattern (bearish engulfing, evening star reversal, tweezer top). The candle high is above the upper Bollinger Band.
+
+Source: tradingrush.net
+
+## RSI
+
+**Indicators**
+-  RSI (relative strength index): A momentum indicator that is based on the price's strength over the past 14 periods.
+
+**Entry Signal**
+-  Long: The RSI crosses above 30 (i.e. moving out of the oversold range).
+-  Short: The RSI crosses below 70 (i.e. moving out of the overbought range).
+
+Source: tradingrush.net
+
+## Cloud RSI
+
+**Entry Signal**
+-  Long: The RSI crosses above 70. The candle low > cloud > 200 EMA. The cloud is green.
+-  Short: The RSI crosses below 30. The candle high < cloud < 200 EMA. The cloud is red.
+
+Source: tradingrush.net
+
+## Bollinger RSI
+
+**Entry Signal**
+- Long: After the RSI crosses above 30, the first candle to close above the centerline of the upper and lower Bollinger Bands.
+-  Short: After the RSI crosses below 70, the first candle to close below the centerline of the upper and lower Bollinger Bands.
+
+Source: tradingrush.net
+
+## EMA Fan
+
+**Entry Signal**
+-  Long: The first candle where the corresponding 9 EMA > 20 EMA > 50 EMA.
+-  Short: The first candle where the corresponding 9 EMA < 20 EMA < 50 EMA.
+
+Source: Unknown
+
+
