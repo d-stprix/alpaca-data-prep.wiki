@@ -18,6 +18,7 @@ Each daytrading strategy consists of instructions on when to place an order to e
 - Avoid entering when the price is in a range. The security is considered to be in a range if the 200 EMA is below/above the close price 5, 10, 15, 20, 30, 40 or 50 periods ago (it is allowed to drop below in between these bars).
 - Only place an order when there is sufficient buying power to risk 1% for each trade.
 - Ignore trades that require the distance from the limit and the stoploss to be greater than 2 &times; ATR.
+- Cancel orders that do not execute within 10 minutes.
 
 ## MACD Crossover
 
