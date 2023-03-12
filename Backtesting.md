@@ -259,264 +259,211 @@ The table below shows the results of each strategy simulated from January 2018 -
             <td>$24k</td>
         </tr>
         <tr>
-            <td rowspan=4>MACD-Short</td>
+            <td rowspan=8>MACD-Short</td>
             <td rowspan=2>1 min</td>
             <td>Two-Target</td>
+            <td>5009</td>
+            <td>44</td>
+            <td>87</td>
+            <td>0.02</td>
+            <td>24k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
         </tr>
         <tr>
             <td rowspan=2>2 min</td>
             <td>Two-Target</td>
-            <td>2041</td>
-            <td>42</td>
-            <td>80</td>
-            <td>-0.07</td>
-            <td>$24k</td>
+            <td>16583</td>
+            <td>47</td>
+            <td>65</td>
+            <td>0.03</td>
+            <td>3.0M</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td>14703</td>
+            <td>34</td>
+            <td>63</td>
+            <td>0.04</td>
+            <td>5.6M</td>
         </tr>
         <tr>
-            <td rowspan=4>Ichimoku-Long</td>
+            <td rowspan=2>3 min</td>
+            <td>Two-Target</td>
+            <td>14318</td>
+            <td>48</td>
+            <td>67</td>
+            <td>0.05</td>
+            <td>20.2M</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+            <td>12479</td>
+            <td>36</td>
+            <td>48</td>
+            <td>0.07</td>
+            <td>47.2M</td>
+        </tr>
+        <tr>
+            <td rowspan=2>5 min</td>
+            <td>Two-Target</td>
+            <td>11538</td>
+            <td>48</td>
+            <td>70</td>
+            <td>0.03</td>
+            <td>556k</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+            <td>10094</td>
+            <td>37</td>
+            <td>62</td>
+            <td>0.04</td>
+            <td>996k</td>
+        </tr>
+        <tr>
+            <td rowspan=8>Ichimoku-Long</td>
             <td rowspan=2>1 min</td>
             <td>Two-Target</td>
+            <td>7759</td>
+            <td>46</td>
+            <td>56</td>
+            <td>0.05</td>
+            <td>872k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
         </tr>
         <tr>
             <td rowspan=2>2 min</td>
             <td>Two-Target</td>
+            <td>8540</td>
+            <td>46</td>
+            <td>67</td>
+            <td>0.03</td>
+            <td>438k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td>7719</td>
+            <td>34</td>
+            <td>46</td>
+            <td>0.06</td>
+            <td>3.2M</td>
         </tr>
         <tr>
-            <td rowspan=4>Ichimoku-Short</td>
+            <td rowspan=2>3 min</td>
+            <td>Two-Target</td>
+            <td>8237</td>
+            <td>47</td>
+            <td>53</td>
+            <td>0.02</td>
+            <td>264k</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+            <td>7421</td>
+            <td>34</td>
+            <td>58</td>
+            <td>0.04</td>
+            <td>462k</td>
+        </tr>
+        <tr>
+            <td rowspan=2>5 min</td>
+            <td>Two-Target</td>
+            <td>7171</td>
+            <td>49</td>
+            <td>59</td>
+            <td>0.02</td>
+            <td>215k</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+            <td>6483</td>
+            <td>36</td>
+            <td>56</td>
+            <td>0.02</td>
+            <td>169k</td>
+        </tr>
+        <tr>
+            <td rowspan=8>Ichimoku-Short</td>
             <td rowspan=2>1 min</td>
             <td>Two-Target</td>
+            <td>7876</td>
+            <td>46</td>
+            <td>60</td>
+            <td>0.03</td>
+            <td>362k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
         </tr>
         <tr>
             <td rowspan=2>2 min</td>
             <td>Two-Target</td>
+            <td>8723</td>
+            <td>47</td>
+            <td>60</td>
+            <td>0.03</td>
+            <td>470k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td>8024</td>
+            <td>35</td>
+            <td>56</td>
+            <td>0.07</td>
+            <td>5.2M</td>
         </tr>
         <tr>
-            <td rowspan=4>MACD-Cloud-Long</td>
-            <td rowspan=2>1 min</td>
+            <td rowspan=2>3 min</td>
             <td>Two-Target</td>
+            <td>8365</td>
+            <td>48</td>
+            <td>45</td>
+            <td>0.05</td>
+            <td>2.8M</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td>7591</td>
+            <td>35</td>
+            <td>54</td>
+            <td>0.05</td>
+            <td>1.8M</td>
         </tr>
         <tr>
-            <td rowspan=2>2 min</td>
+            <td rowspan=2>5 min</td>
             <td>Two-Target</td>
+            <td>7441</td>
+            <td>49</td>
+            <td>59</td>
+            <td>0.07</td>
+            <td>4.9M</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>MACD-Cloud-Short</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailincloudg</td>
-        </tr>
-        <tr>
-            <td rowspan=4>EMA-Long</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>EMA-Short</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Bollinger-Long</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Bollinger-Short</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>RSI-Long</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>RSI-Short</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Cloud-RSI-Long</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Cloud-RSI-Short</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Bollinger-RSI-Long</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Bollinger-RSI-Short</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Fan-Long</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=4>Fan-Short</td>
-            <td rowspan=2>1 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
-        </tr>
-        <tr>
-            <td rowspan=2>2 min</td>
-            <td>Two-Target</td>
-        </tr>
-        <tr>
-            <td>Level-Trailing</td>
+            <td>6733</td>
+            <td>38</td>
+            <td>59</td>
+            <td>0.07</td>
+            <td>2.1M</td>
         </tr>
     </tbody>
 </table>
