@@ -17,4 +17,6 @@ Each daytrading strategy consists of instructions on when to place an order to e
 - Avoid entering when the 200 EMA is flat (with an exception being the Bollinger-RSI strategy). The 200 EMA is defined as being flat when the difference between the value 10 periods in the past and the current value is less than half of the current ATR.
 - Avoid entering when the price is in a range. The security is considered to be in a range if the 200 EMA is below/above the close price 5, 10, 15, 20, 30, 40 or 50 periods ago (it is allowed to drop below in between these bars).
 - Only place an order when there is sufficient buying power to risk 1% for each trade.
-- Ignore trades that require the distance from the limit and the stoploss to be greater than 2 &times ATR.
+- Ignore trades that require the distance from the limit and the stoploss to be greater than 2 &times; ATR.
+
+## MACD Crossover
