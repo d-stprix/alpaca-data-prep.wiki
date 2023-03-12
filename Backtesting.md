@@ -173,7 +173,7 @@ At the end of each day, if `Trader.state_machine` is True, each state is reset t
 
 ## Results
 
-The table below shows the results of each strategy simulated from January 2018 - December 2022. If the account balance drops to $25000, the trader is no longer allowed to make day trades - a strong indication that this strategy should not be used in its current form. More details regarding each strategy can be found in the Strategies page including plots showing showing the account balance as a function of time.
+The table below shows the results of each strategy simulated from January 2018 - December 2022. As mentioned earlier, each account starts with $100000 and is no longer allowed to trade its balance drops below $25000. More details regarding each strategy can be found in the Strategies page including plots showing showing the account balance as a function of time.
 
 <table>
     <thead>
@@ -467,3 +467,4 @@ The table below shows the results of each strategy simulated from January 2018 -
         </tr>
     </tbody>
 </table>
+
