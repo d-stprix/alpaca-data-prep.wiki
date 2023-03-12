@@ -190,24 +190,73 @@ The table below shows the results of each strategy simulated from January 2018 -
     </thead>
     <tbody>
         <tr>
-            <td rowspan=4>MACD-Long</td>
+            <td rowspan=8>MACD-Long</td>
             <td rowspan=2>1 min</td>
             <td>Two-Target</td>
             <td>2041</td>
             <td>42</td>
             <td>80</td>
             <td>-0.07</td>
-            <td>$24000</td>
+            <td>$24k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
         </tr>
         <tr>
             <td rowspan=2>2 min</td>
             <td>Two-Target</td>
+            <td>16886</td>
+            <td>46</td>
+            <td>71</td>
+            <td>0.03</td>
+            <td>$198k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
+            <td>2300</td>
+            <td>31</td>
+            <td>76</td>
+            <td>-0.06</td>
+            <td>$24k</td>
+        </tr>
+        <tr>
+            <td rowspan=2>3 min</td>
+            <td>Two-Target</td>
+            <td>14344</td>
+            <td>47</td>
+            <td>86</td>
+            <td>0</td>
+            <td>$48k</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+            <td>4478</td>
+            <td>34</td>
+            <td>78</td>
+            <td>-0.02</td>
+            <td>$24k</td>
+        </tr>
+        <tr>
+            <td rowspan=2>5 min</td>
+            <td>Two-Target</td>
+            <td>11462</td>
+            <td>48</td>
+            <td>73</td>
+            <td>0.02</td>
+            <td>$298k</td>
+        </tr>
+        <tr>
+            <td>Level-Trailing</td>
+            <td>3164</td>
+            <td>36</td>
+            <td>81</td>
+            <td>-0.04</td>
+            <td>$24k</td>
         </tr>
         <tr>
             <td rowspan=4>MACD-Short</td>
@@ -220,6 +269,11 @@ The table below shows the results of each strategy simulated from January 2018 -
         <tr>
             <td rowspan=2>2 min</td>
             <td>Two-Target</td>
+            <td>2041</td>
+            <td>42</td>
+            <td>80</td>
+            <td>-0.07</td>
+            <td>$24k</td>
         </tr>
         <tr>
             <td>Level-Trailing</td>
