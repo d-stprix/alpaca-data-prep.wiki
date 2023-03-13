@@ -5,8 +5,8 @@ The backtesting of day trading strategies is performed by **backtester.py**, whi
 While the program is running, a dynamic chart showing the balances of each trading account plotted against time is displayed as shown below (top). The bottom image shows one of the plots that are saved when the simulation completes; each long strategy and its short counterpart are saved as separate, neater images. The two images show different final balances for the Bollinger Bands strategy because the top plot includes data up to November 2022 and the bottom one includes an extra month. To the right of each plot, a textbox shows relevant performance metrics such as the number of trades executed, the percentage of winning trades, and the maximum drawdown percentage. When many strategies are plotted together, a random selection is displayed.
 
 <p float="left">
-  <img src="https://github.com/d-stprix/alpaca-data-prep/blob/d425f1a4a3b0c4778f5cb2d7605f0cc30444a6e8/img/IntermediatePlot.JPG" width="700" />
-  <img src="https://github.com/d-stprix/alpaca-data-prep/blob/c51f6404087d85a395f85caa27d942c8cc5aadf8/img/snippedbollinger5.JPG" width="700" /> 
+  <img src="https://github.com/d-stprix/alpaca-data-prep/blob/d425f1a4a3b0c4778f5cb2d7605f0cc30444a6e8/img/IntermediatePlot.JPG" width="1000" />
+  <img src="https://github.com/d-stprix/alpaca-data-prep/blob/c51f6404087d85a395f85caa27d942c8cc5aadf8/img/snippedbollinger5.JPG" width="1000" /> 
 </p>
 
 <img align="right" src="https://github.com/d-stprix/alpaca-data-prep/blob/4196fd249f292e8616f174ebd23666c806c8f2c0/img/BacktesterFlowchart.png" width="525">
