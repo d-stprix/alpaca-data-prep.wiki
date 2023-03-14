@@ -120,7 +120,7 @@ Currently, two schemes are implemented:
     - Add additional functions (required):
       - `self.calc_targets(trader, limit, stoploss, side)` calculates the targets based on `target_risk` and `trailing_scheme`.
       - `self.get_target_ratio(trader)` evaluates the ratio of shares to be liquidated at each target price.
-      - `filter_orders(id, index, limit, stop, stoploss, targets[0], side)` removes orders based on both required and optional conditions that depend on the previously assigned order parameters (i.e. stop, stoploss, limit, targets):
+      - `self.filter_orders(id, index, limit, stop, stoploss, targets[0], side)` removes orders based on both required and optional conditions that depend on the previously assigned order parameters (i.e. stop, stoploss, limit, targets):
         - `self.check_values(limit, stop, stoploss, side)` (required) returns True if the stoploss is greater than either the stop or the limit. Trade should not be placed in that case.
       - `self.large_stoploss(id, index, limit, stoploss)` (required) returns True if the stoploss is to far from the limit price (the distance between the two being greater than 2 &times; ATR).
       -  If `SR` is set to True in `strat_options`, removes orders where there is a support/resistance line between the limit and the target prices.
@@ -146,7 +146,7 @@ Currently, two schemes are implemented:
                     targets = self.calc_targets(trader, limit, stoploss, side)
                     target_ratio = self.get_target_ratio(trader)
 
-                    if filter_orders(id, index, limit, stop, stoploss, targets[0], side):
+                    if self.filter_orders(id, index, limit, stop, stoploss, targets[0], side):
                         self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio,
                                       timestamp)
 ```
@@ -190,7 +190,42 @@ At the end of each day, if `Trader.state_machine` is True, each state is reset t
 
 ## Results
 
-The table below shows the results of each strategy simulated from January 2018 - December 2022. As mentioned earlier, each account starts with $100000 and is no longer allowed to trade its balance drops below $25000. More details regarding each strategy can be found in the Strategies page including plots showing showing the account balance as a function of time.
+9 strategies, each including long and short versions are simulated with data between January 2018 and December 2022:
+- MACD Crossover
+- Ichimoku Cloud
+- MACD-Cloud
+- EMA Crossover
+- Bollinger Bands
+- RSI
+- Cloud-RSI
+- EMA Fan
+
+Descriptions for each strategy can be found in the Strategies page. As mentioned earlier, each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. Each trial includes a variation of the strategies. In a single variation, the strategies have various properties in common. The table below outlines each variation:
+
+| Variation | Trending | Above/Below 200 EMA | 200 EMA not Flat | Before 3:30pm | Support/Resistance | Trailing Scheme |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Default 1| <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Two-Target |
+| Default 2| <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Level-Trailing |
+|Flat 200 EMA 1* | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Two-Target |
+|Flat 200 EMA 2* | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Level-Trailing |
+| SR Criteria 1 | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | Two-Target |
+| SR Criteria 2 | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | Level-Trailing |
+
+\* Enters trade **only** when 200 EMA is flat. To demonstrate that this is a bad idea. Not possible to easily enable in code. \
+
+|50 EMA | 1.11 &#177; 0.06 | Yes|
+|200 EMA | 1.09 &#177; 0.007 | Yes|
+|RSI | 3.78 &#177; 0.12 | Yes|
+|MACD/Signal| 3.27 &#177; 0.07 | Yes |
+|Bollinger Bands | 5.83 &#177; 0.04 | Yes|
+|VWAP | 1.40 &#177; 0.07 | Yes|
+|ATR | 2.22 &#177; 0.04 | Yes |
+|Consecutives*| 1.27 &#177; 0.008 | Yes|
+|Candlestick Patterns**| 7.98 &#177; 0.40 | No |
+
+- **Default**:  
+
+
 
 <table>
     <thead>
