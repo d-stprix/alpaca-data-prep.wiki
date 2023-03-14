@@ -191,14 +191,14 @@ At the end of each day, if `Trader.state_machine` is True, each state is reset t
 ## Backtest Parameters
 
 Here are brief one-liners describing the 9 strategies (long entry) tested between January 2018 and December 2022:
-- MACD Crossover: Enter when the MACD crosses above the signal.
-- Ichimoku Cloud: Enter when the tenkan-sen crosses above the kijun-sen when the price is above the cloud.
-- MACD-Cloud: Enter when the MACD crosses above the signal when the cloud is green.
-- EMA Crossover: Enter when the 9-EMA crosses above the 20-EMA.
-- Bollinger Bands: Enter when a reversal candle is found when the price drops below the lower Bollinger Band.
-- RSI: Enter when the RSI crosses above 30.
-- Cloud-RSI: Enter when the RSI cross above 70 and the cloud is green.
-- EMA Fan: Enter when the 9-EMA > 20-EMA > 50-EMA.
+- **MACD Crossover**: Enter when the MACD crosses above the signal.
+- **Ichimoku Cloud**: Enter when the tenkan-sen crosses above the kijun-sen when the price is above the cloud.
+- **MACD-Cloud**: Enter when the MACD crosses above the signal when the cloud is green.
+- **EMA Crossover**: Enter when the 9-EMA crosses above the 20-EMA.
+- **Bollinger Bands**: Enter when a reversal candle is found when the price drops below the lower Bollinger Band.
+- **RSI**: Enter when the RSI crosses above 30.
+- **Cloud-RSI**: Enter when the RSI cross above 70 and the cloud is green.
+- **EMA Fan**: Enter when the 9-EMA > 20-EMA > 50-EMA.
 
 Each strategy includes a long and short version. More information can be found in the Strategies page. A variation of the strategies is tested during each trial. In a single variation, the strategies have various properties in common. The table below outlines each variation:
 
