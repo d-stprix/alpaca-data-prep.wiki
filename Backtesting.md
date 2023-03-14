@@ -188,7 +188,7 @@ The states are stored in `Trader.states`, a dictionary that maps each symbol to 
 
 At the end of each day, if `Trader.state_machine` is True, each state is reset to zero; the default value.
 
-## Results
+## Backtest Parameters
 
 Here are brief one-liners describing the 9 strategies (long entry) tested between January 2018 and December 2022:
 - MACD Crossover: Enter when the MACD crosses above the signal.
@@ -212,6 +212,8 @@ Each strategy includes a long and short version. More information can be found i
 | SR Criteria 2 | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | Level-Trailing |
 
 \* Enters trade **only** when 200 EMA is flat. To demonstrate that this is a bad idea. Not possible to easily enable in code. 
+
+## Results
 
 Here are the _account_history_ plots where each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. 
 
