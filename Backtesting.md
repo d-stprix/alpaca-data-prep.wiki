@@ -202,7 +202,7 @@ Here are brief one-liners describing the 9 strategies (long entry) tested betwee
 
 Each strategy includes a long and short version. More information can be found in the Strategies page. A variation of the strategies is tested during each trial. In a single variation, the strategies have various properties in common. The table below outlines each variation:
 
-| Variation | Trending | Above/Below 200-EMA | 200-EMA not Flat | Before 3:30pm | Support/Resistance | Trailing Scheme |
+| Variation | Trending | Above/Below 200-EMA | 200-EMA not Flat | Before 3:30pm | SR | Trailing Scheme |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Default 1| <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Two-Target |
 | Default 2| <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Level-Trailing |
@@ -213,7 +213,14 @@ Each strategy includes a long and short version. More information can be found i
 
 \* Enters trade **only** when 200 EMA is flat. To demonstrate that this is a bad idea. Not possible to easily enable in code. 
 
-Each strategy is tested with 5 min, 3 min, 2 min, and 1 min intraday candles resulting in a total of 24 trials being conducted.
+where which header refers to a requirement:
+- **Trending**: The price must not be in a range.
+- **Above/Below 200-EMA**: The price must be above/below the 200-EMA for long/short entry orders.
+- **200-EMA not Flat**: The 200-EMA must have a sufficient positive/negative slope for long/short entry orders.
+- **Before 3:30pm**: No orders are placed past 3:30pm EST.
+- **SR**: An abbreviation of support/resistance. There must be no support/resistance line from the daily chart between the limit and the target prices.
+
+When a result is presented with no variation specified, it is safe to assume that the default variation is used. With each strategy being tested with 5 min, 3 min, 2 min, and 1 min intraday candles, a total of 24 trials are conducted.
 
 ## Results
 
