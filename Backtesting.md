@@ -213,6 +213,8 @@ Each strategy includes a long and short version. More information can be found i
 
 \* Enters trade **only** when 200 EMA is flat. To demonstrate that this is a bad idea. Not possible to easily enable in code. 
 
+Each strategy is tested with 5 min, 3 min, 2 min, and 1 min intraday candles resulting in a total of 24 trials being conducted.
+
 ## Results
 
 Here are the _account_history_ plots where each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. 
