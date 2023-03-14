@@ -190,19 +190,19 @@ At the end of each day, if `Trader.state_machine` is True, each state is reset t
 
 ## Results
 
-9 strategies, each including long and short versions are simulated with data between January 2018 and December 2022:
-- MACD Crossover
-- Ichimoku Cloud
-- MACD-Cloud
-- EMA Crossover
-- Bollinger Bands
-- RSI
-- Cloud-RSI
-- EMA Fan
+Here are brief one-liners describing the 9 strategies (long entry) tested between January 2018 and December 2022:
+- MACD Crossover: Enter when the MACD crosses above the signal.
+- Ichimoku Cloud: Enter when the tenkan-sen crosses above the kijun-sen when the price is above the cloud.
+- MACD-Cloud: Enter when the MACD crosses above the signal when the cloud is green.
+- EMA Crossover: Enter when the 9-EMA crosses above the 20-EMA.
+- Bollinger Bands: Enter when a reversal candle is found when the price drops below the lower Bollinger Band.
+- RSI: Enter when the RSI crosses above 30.
+- Cloud-RSI: Enter when the RSI cross above 70 and the cloud is green.
+- EMA Fan: Enter when the 9-EMA > 20-EMA > 50-EMA.
 
-Descriptions for each strategy can be found in the Strategies page. As mentioned earlier, each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. Each trial includes a variation of the strategies. In a single variation, the strategies have various properties in common. The table below outlines each variation:
+Each strategy includes a long and short version. More information can be found in the Strategies page. A variation of the strategies is tested during each trial. In a single variation, the strategies have various properties in common. The table below outlines each variation:
 
-| Variation | Trending | Above/Below 200 EMA | 200 EMA not Flat | Before 3:30pm | Support/Resistance | Trailing Scheme |
+| Variation | Trending | Above/Below 200-EMA | 200-EMA not Flat | Before 3:30pm | Support/Resistance | Trailing Scheme |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Default 1| <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Two-Target |
 | Default 2| <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[ ] </li> | Level-Trailing |
@@ -211,21 +211,9 @@ Descriptions for each strategy can be found in the Strategies page. As mentioned
 | SR Criteria 1 | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | Two-Target |
 | SR Criteria 2 | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | <ul><li>[x] </li> | Level-Trailing |
 
-\* Enters trade **only** when 200 EMA is flat. To demonstrate that this is a bad idea. Not possible to easily enable in code. \
+\* Enters trade **only** when 200 EMA is flat. To demonstrate that this is a bad idea. Not possible to easily enable in code. 
 
-|50 EMA | 1.11 &#177; 0.06 | Yes|
-|200 EMA | 1.09 &#177; 0.007 | Yes|
-|RSI | 3.78 &#177; 0.12 | Yes|
-|MACD/Signal| 3.27 &#177; 0.07 | Yes |
-|Bollinger Bands | 5.83 &#177; 0.04 | Yes|
-|VWAP | 1.40 &#177; 0.07 | Yes|
-|ATR | 2.22 &#177; 0.04 | Yes |
-|Consecutives*| 1.27 &#177; 0.008 | Yes|
-|Candlestick Patterns**| 7.98 &#177; 0.40 | No |
-
-- **Default**:  
-
-
+Here are the _account_history_ plots where each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. 
 
 <table>
     <thead>
