@@ -12,6 +12,7 @@ Each daytrading strategy consists of instructions on when to place an order to e
 - Stoploss: Generally set at the pullback, which is defined as the minimum/maximum of the low/high of the previous five bars. 
 
 ### Constraints
+- Only trade if the stock is worth more than $12 and at least $5 million worth of shares were traded in the previous trading day.
 - Ignore entry signals at or after 3:30pm.
 - The current close price must be above or below the 200 EMA for long and short trades, respectively. 
 - Avoid entering when the 200 EMA is flat (with an exception being the Bollinger-RSI strategy). The 200 EMA is defined as being flat when the difference between the value 10 periods in the past and the current value is less than half of the current ATR.
