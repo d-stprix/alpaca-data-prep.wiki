@@ -219,12 +219,25 @@ where which header refers to a requirement:
 - **200-EMA not Flat**: The 200-EMA must have a sufficient positive/negative slope for long/short entry orders.
 - **Before 3:30pm**: No orders are placed past 3:30pm EST.
 - **SR**: An abbreviation of support/resistance. There must be no support/resistance line from the daily chart between the limit and the target prices.
+- **Trailing Scheme**: This determines the method in which the stoploss is trailed, and the price and weighing of additional targets are defined. Currently, two schemes are implemented:
+    - 'Two-Target': Adds another target yielding double the profit of the original one if achieved. 25% and 75% of the shares are liquidated when the first and second targets are hit, respectively. Once the first target is achieved, the stoploss is moved to the entry price.
+    - 'Level-Trailing': In this scheme, only one target, which is 10 times the risk unit away from the limit, is used. Every time the price (candle high) reaches two risk units above the current stoploss, the stoploss is moved up by one risk unit. 
 
 When a result is presented with no variation specified, it is safe to assume that the default variation is used. With each strategy being tested with 5 min, 3 min, 2 min, and 1 min intraday candles, a total of 24 trials are conducted.
 
 ## Results
 
-Here are the _account_history_ plots where each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. 
+Here are the _account history_ plots where each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. 
+
+### Account History Plots
+
+The following two plots show the **default strategy 1** and **default strategy 2** for the 3 min timeframe to illustrate the effect that the two trailing schemes have on the profitability.
+
+#### Two-Target
+  <img src="https://github.com/d-stprix/alpaca-data-prep/blob/5b668b3d9f9d9e0d7902940a8c3d1125b0bcf273/img/two_target_all_strategies_3.jpg" width="800">
+
+#### Level-Trailing
+  <img src="https://github.com/d-stprix/alpaca-data-prep/blob/5b668b3d9f9d9e0d7902940a8c3d1125b0bcf273/img/level_trailing_all_strategies_3min.jpg" width="800" /> 
 
 <table>
     <thead>
