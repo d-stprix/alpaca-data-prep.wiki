@@ -246,8 +246,9 @@ The following two plots show **default strategy 2** and **SR Criteria 2** for th
 
 get plot for default strategy 2
 
-<img src="https://github.com/d-stprix/alpaca-data-prep/blob/0ed73919d93d7543d47cf95a827c6a7143499767/img/sr_level_trailing_all_strategies_2min.jpg." width="800" /> 
+<img src="https://github.com/d-stprix/alpaca-data-prep/blob/0ed73919d93d7543d47cf95a827c6a7143499767/img/sr_level_trailing_all_strategies_2min.jpg" width="800" /> 
 
+While more strategies were tested, this page is already getting long so I have left them out. All of the results are summarized below.
 
 <table>
     <thead>
