@@ -2,7 +2,7 @@
 
 The backtesting of day trading strategies is performed by **backtester.py**, a high-performance module that is implemented almost entirely using Numba, a package that compiles Python code to machine code. Daily and intraday candlestick data that were imported using **dailyprocessor.py** and **dataprocessor.py**, respectively are used. For each strategy, one trading account with a starting balance of $100,000 is created. Each trader trades independently based on entry signals evaluated by analyzing data from January 2018 - December 2022 for **5000 symbols**. The buying power is set to 4x the account balance at the start of each day. The appropriate number of shares is calculated to risk (amount lost if price drops to the stoploss) 1% of the account each trade. Orders are not placed if there is insufficient buying power or if the account balance drops below $25,000.
 
-While the program is running, a dynamic chart showing the balances of each trading account plotted against time is displayed as shown below (top). The bottom image shows one of the plots that are saved when the simulation completes; each long strategy and its short counterpart are saved as separate, neater images. To the right of each plot, a textbox shows relevant performance metrics such as the number of trades executed, the percentage of winning trades, and the maximum drawdown percentage. When many strategies are plotted together, a random selection is displayed. These results are considered as the strategies' unattainable upper limit in terms of performance. Many real-world factors such as the bid/ask spread, limited liquidity, a poor internet connection, and short selling bans will inevitably lead to much lower profitability.
+While the program is running, a dynamic chart showing the balances of each trading account plotted against time is displayed as shown below (top). The bottom image shows one of the plots that are saved when the simulation completes; each long strategy and its short counterpart are saved as separate, neater images. To the right of each plot, a textbox shows relevant performance metrics such as the number of trades executed, the percentage of winning trades, and the maximum drawdown percentage. R refers to a risk unit; or in other words, 1R is lost when the price hits the stoploss. R in the textbox refers to the number of R's won over the course of the backtest. R/trade is this value divided by the number of trades. When many strategies are plotted together, a random selection is displayed. These results are considered as the strategies' unattainable upper limit in terms of performance. Many real-world factors such as the bid/ask spread, limited liquidity, a poor internet connection, and short selling bans will inevitably lead to much lower profitability.
 
 <p float="left">
   <img src="https://github.com/d-stprix/alpaca-data-prep/blob/908cb6209627561dce2edc70883c535669248906/img/all_strategies_5.jpg" width="800" />
@@ -227,17 +227,27 @@ When a result is presented with no variation specified, it is safe to assume tha
 
 ## Results
 
-Here are the _account history_ plots where each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. 
+Here are the _account history_ plots where each account starts with $100000 and is no longer allowed to trade if its balance drops below $25000. The objective is to find a strategy that has a high R/trade value and has a minimal max drawdown percentage. 
 
 ### Account History Plots
 
-The following two plots show the **default strategy 1** and **default strategy 2** for the 3 min timeframe to illustrate the effect that the two trailing schemes have on the profitability.
+#### Two-Target vs Level-Trailing
 
-#### Two-Target
+The following two plots show **default strategy 1** and **default strategy 2** for the 3 min timeframe to illustrate the effect that the two trailing schemes have on the profitability.
+
   <img src="https://github.com/d-stprix/alpaca-data-prep/blob/5b668b3d9f9d9e0d7902940a8c3d1125b0bcf273/img/two_target_all_strategies_3.jpg" width="800">
-
-#### Level-Trailing
   <img src="https://github.com/d-stprix/alpaca-data-prep/blob/5b668b3d9f9d9e0d7902940a8c3d1125b0bcf273/img/level_trailing_all_strategies_3min.jpg" width="800" /> 
+
+My apologies for the messy plots; when designing them, I completely underestimated their profitabilities assumed that a normal log-axis would suffice. _This is also why you see 6878M instead of 6.9B._ From a visual inspection of these plots, it appears that the level_trailing method is superior to the two_target method for most daytrading strategies. This makes sense as there is virtually no limit to the amount that can be made if the price continues in the direction of the trade compared to there being a hard cap at 2R.
+
+#### Considering Support/Resistance Lines
+
+The following two plots show **default strategy 2** and **SR Criteria 2** for the 2 min timeframe to get a glimpse of how using daily SR lines can improve outcomes.
+
+get plot for default strategy 2
+
+<img src="https://github.com/d-stprix/alpaca-data-prep/blob/0ed73919d93d7543d47cf95a827c6a7143499767/img/sr_level_trailing_all_strategies_2min.jpg." width="800" /> 
+
 
 <table>
     <thead>
