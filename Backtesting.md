@@ -120,10 +120,11 @@ Currently, two schemes are implemented:
     - Add additional functions (required):
       - `self.calc_targets(trader, limit, stoploss, side)` calculates the targets based on `target_risk` and `trailing_scheme`.
       - `self.get_target_ratio(trader)` evaluates the ratio of shares to be liquidated at each target price.
+      - `self.apply_multiplier(limit, stoploss, targets, trader)` adjusts the target and stoploss prices based on the multipliers. Only applicable when performing parameter sweeps.
       - `self.filter_orders(id, index, limit, stop, stoploss, targets[0], side)` removes orders based on both required and optional conditions that depend on the previously assigned order parameters (i.e. stop, stoploss, limit, targets):
         - `self.check_values(limit, stop, stoploss, side)` (required) returns True if the stoploss is greater than either the stop or the limit. Trade should not be placed in that case.
-      - `self.large_stoploss(id, index, limit, stoploss)` (required) returns True if the stoploss is to far from the limit price (the distance between the two being greater than 2 &times; ATR).
-      -  If `SR` is set to True in `strat_options`, removes orders where there is a support/resistance line between the limit and the target prices.
+        - `self.large_stoploss(id, index, limit, stoploss)` (required) returns True if the stoploss is to far from the limit price (the distance between the two being greater than 2 &times; ATR).
+        -  If `SR` is set to True in `strat_options`, removes orders where there is a support/resistance line between the limit and the target prices.
     - `self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio, timestamp)` creates the Order object and adds it to the trader's list of orders.
 
 ```
@@ -145,6 +146,7 @@ Currently, two schemes are implemented:
                     stoploss = self.get_pullback(id, index, side)
                     targets = self.calc_targets(trader, limit, stoploss, side)
                     target_ratio = self.get_target_ratio(trader)
+                    stoploss, targets = self.apply_multiplier(limit, stoploss, targets, trader)
 
                     if self.filter_orders(id, index, limit, stop, stoploss, targets[0], side):
                         self.finalize(trader, id, stop, limit, stoploss, targets, target_ratio,
