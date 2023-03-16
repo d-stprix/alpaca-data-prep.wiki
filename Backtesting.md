@@ -255,3 +255,5 @@ While more strategies were tested, this page is already getting long so I have l
 ## Limitations
 
 - Numba allows the parallelization of loops by replacing `for i in range(x):` with `for i in prange(x):`. This can be used when iterating through Trader objects as each trading account is independent from other accounts. This has not been implemented as `prange` is unfortunately not compatible with jitclasses. Including this optimization would require a major code rewrite.
+- The original version of this program was written without Numba, causing the simulation to run very slow. After implementing it using Numba, it is still slow because of all of the extra features that were added (i.e. selecting from 5000 instead of 200 symbols, 297 version of each a strategy tested in parameter sweeps, etc).
+- Processing the data file for each month takes >10s seconds as the data is converted into Numba lists. While it is likely that it is possible to develop a, currently this problem is mitigated by testing all strategies simultaneously - allowing the files to be opened only once.
