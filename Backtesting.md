@@ -254,4 +254,4 @@ While more strategies were tested, this page is already getting long so I have l
 
 ## Limitations
 
-- While Numba does allow the parallelization of loops by replacing `for i in range(x):` with `for i in prange(x):`, this has not been implemented as `prange` is not compatible with jitclasses. Including this optimization would require a major code rewrite.
+- Numba allows the parallelization of loops by replacing `for i in range(x):` with `for i in prange(x):`. This can be used when iterating through Trader objects as each trading account is independent from other accounts. This has not been implemented as `prange` is unfortunately not compatible with jitclasses. Including this optimization would require a major code rewrite.
