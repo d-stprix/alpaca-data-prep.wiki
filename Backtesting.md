@@ -251,3 +251,7 @@ get plot for default strategy 2
 <img src="https://github.com/d-stprix/alpaca-data-prep/blob/0ed73919d93d7543d47cf95a827c6a7143499767/img/sr_level_trailing_all_strategies_2min.jpg" width="800" /> 
 
 While more strategies were tested, this page is already getting long so I have left them out. All of the results are summarized below.
+
+## Limitations
+
+- While Numba does allow the parallelization of loops by replacing `for i in range(x):` with `for i in prange(x):`, this has not been implemented as `prange` is not compatible with jitclasses. Including this optimization would require a major code rewrite.
